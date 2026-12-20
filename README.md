@@ -165,3 +165,11 @@ Prints extraídos da aplicação publicada:
 npm install
 npm run dev
 ```
+
+---
+
+## ✨ Melhorias Implementadas (v1.1)
+
+- **Contador de itens e alerta inteligente de plano:** exibe em tempo real quantos itens foram adicionados à lista e recomenda o **Plano Pro** quando o volume sugere ultrapassar o limite gratuito de R$ 300.
+- **Filtro de Leads por status no Painel Admin:** permite filtrar rapidamente por `Todos`, `Novo Lead`, `Em Cotação`, `Orçamento Enviado`, `Fechado` ou `Cancelado`.
+- **Agendamento rápido de entrega:** botão **"Agendar Entrega"** direto no card do lead, criando automaticamente o registro na aba **Entregas**.

@@ -47,6 +47,7 @@ export default function App() {
   const [view, setView] = useState<'public' | 'admin'>('public');
   const [adminAuth, setAdminAuth] = useState(false);
   const [adminTab, setAdminTab] = useState<'leads' | 'clientes' | 'entregas' | 'lembretes'>('leads');
+  const [leadFilter, setLeadFilter] = useState<'Todos' | LeadStatus>('Todos');
 
   // Persisted MVP state
   const [leads, setLeads] = useState<LeadOrder[]>(() => loadState(STORAGE_KEYS.leads, INITIAL_LEADS));
@@ -137,6 +138,27 @@ export default function App() {
   const handleToggleReminder = (id: string) => {
     setReminders((prev) => prev.map((r) => (r.id === id ? { ...r, enviado: !r.enviado } : r)));
   };
+
+  const handleScheduleDelivery = (lead: LeadOrder) => {
+    const newDelivery: Delivery = {
+      id: `ENT-${Math.floor(22 + Math.random() * 78)}`,
+      cliente: lead.nome,
+      bairro: lead.bairro,
+      mercadoParceiro: 'Atacadão Foz',
+      dataAgendada: 'Amanhã - 14h',
+      status: 'Agendada',
+    };
+    setDeliveries((prev) => [newDelivery, ...prev]);
+    setAdminTab('entregas');
+  };
+
+  const itemCount = itens
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean).length;
+
+  const filteredLeads =
+    leadFilter === 'Todos' ? leads : leads.filter((l) => l.status === leadFilter);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
@@ -435,9 +457,14 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                      Lista de Produtos
-                    </label>
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Lista de Produtos
+                      </label>
+                      <span className="text-xs font-medium text-[#16A34A]">
+                        {itemCount} {itemCount === 1 ? 'item' : 'itens'} na lista
+                      </span>
+                    </div>
                     <textarea
                       required
                       rows={6}
@@ -446,6 +473,11 @@ export default function App() {
                       placeholder="Digite os itens e quantidades..."
                       className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] p-3 text-sm focus:border-[#16A34A] focus:bg-white focus:outline-none"
                     />
+                    {plano === 'Grátis' && (kit === 'Família Grande' || itemCount > 8) && (
+                      <p className="mt-2 rounded-lg bg-orange-50 px-3 py-2 text-xs text-[#F97316]">
+                        💡 Dica: listas maiores costumam passar de R$ 300. Considere o <strong>Plano Pro</strong> para pedidos sem limite de valor.
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -527,8 +559,27 @@ export default function App() {
               </div>
 
               {adminTab === 'leads' && (
-                <div className="grid gap-4">
-                  {leads.map((lead) => (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(['Todos', 'Novo Lead', 'Em Cotação', 'Orçamento Enviado', 'Fechado', 'Cancelado'] as const).map(
+                      (st) => (
+                        <button
+                          key={st}
+                          type="button"
+                          onClick={() => setLeadFilter(st)}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                            leadFilter === st
+                              ? 'bg-[#1E293B] text-white'
+                              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                          }`}
+                        >
+                          {st}
+                        </button>
+                      )
+                    )}
+                  </div>
+                  <div className="grid gap-4">
+                  {filteredLeads.map((lead) => (
                     <div
                       key={lead.id}
                       className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -582,6 +633,14 @@ export default function App() {
                               Virar Cliente
                             </button>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => handleScheduleDelivery(lead)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          >
+                            <Truck className="h-3.5 w-3.5 text-[#F97316]" />
+                            Agendar Entrega
+                          </button>
                         </div>
                       </div>
                       <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-[#F8FAFC] p-3 font-sans text-xs text-slate-700">
@@ -589,6 +648,7 @@ export default function App() {
                       </pre>
                     </div>
                   ))}
+                  </div>
                 </div>
               )}
 
