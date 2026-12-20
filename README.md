@@ -17,8 +17,8 @@ Este repositório documenta a jornada completa de concepção, validação de me
 - [x] **Etapa 1 — Levantamento e Análise das Dores:** Ideação de 3 propostas de negócio e análise comparativa para viabilidade de MVP.
 - [x] **Etapa 2 — Validação de Mercado:** Escolha da dor final, estimativa de mercado (`TAM`, `SAM` e `SOM`), *Business Model Canvas*, tese do MVP e escopo manual.
 - [x] **Etapa 3 — Mega Prompt Estruturado:** Especificação completa em Markdown pronta para o Lovable (fluxo do cliente, painel admin e Lovable Cloud).
-- [x] **Etapa 4 — Construção e Testes no Lovable:** Protótipo construído e testado como cliente (landing, formulário, confirmação e login do admin). O painel administrativo completo ficou fora desta entrega por limite de créditos no Lovable.
-- [ ] **Etapa 5 — Publicação e Portfólio:** Aplicação publicada; falta sincronizar o código no GitHub e finalizar as evidências visuais.
+- [x] **Etapa 4 — Construção e Testes do MVP:** Aplicação construída em **React + TypeScript + Tailwind CSS + Vite** (Landing Page, Formulário de Rancho, link direto para WhatsApp e Painel Admin com Leads, Clientes, Entregas e Lembretes) e testada ponta a ponta no navegador.
+- [x] **Etapa 5 — Publicação e Portfólio:** Deploy na branch `gh-pages` (GitHub Pages), prints das telas e do painel adicionados ao `README.md`.
 
 > **Nota de status (Etapa 4):** o objetivo desta entrega é um **protótipo funcional** para demonstrar o fluxo e os recursos do produto, não um MVP pronto para o usuário final. A publicação pode ser feita com um link de WhatsApp de demonstração; o chip dedicado fica para uma fase posterior. Decisão e plano completo em [`docs/04-decisoes-e-proximos-passos.md`](./docs/04-decisoes-e-proximos-passos.md).
 
@@ -141,3 +141,26 @@ Prints extraídos da aplicação publicada:
 - Ajuste de contraste dos planos.
 - Alinhamento do documento de kits ao código.
 - Renomeação do pacote para `ranchofacil`.
+
+
+---
+
+## 📸 Prints da Aplicação em Execução
+
+### 1️⃣ Landing Page e Proposta de Valor
+![Landing Page RanchoFácil](docs/assets/ranchofacil-landing.png)
+
+### 2️⃣ Pedido Registrado e Envio para o WhatsApp
+![Confirmação e WhatsApp](docs/assets/ranchofacil-whatsapp.png)
+
+### 3️⃣ Painel Administrativo (Leads, Clientes, Entregas e Lembretes)
+![Painel Admin RanchoFácil](docs/assets/ranchofacil-admin.png)
+
+---
+
+## 🚀 Como Executar Localmente
+
+```bash
+npm install
+npm run dev
+```
